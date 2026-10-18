@@ -78,7 +78,7 @@ selbst genutzt (kein zusätzlicher Suchaufwand), ihre Kosten aber separat ausgew
 
 ## Tests
 
-49 Tests (`pytest tests/ -v`): Brettmechanik, Suchalgorithmus (Kreuzprobe gegen minimax-demo-Werte,
+55 Tests (`pytest tests/ -v`): Brettmechanik, Suchalgorithmus (Kreuzprobe gegen minimax-demo-Werte,
 Reihenfolge-Effekt), PDF-Export, Visualisierung, Streamlit-Rauchtests (AppTest: jede Brettgröße/Reihenfolge,
 Orakel-Clamp beim Reihenfolgewechsel, Permalink-Rundlauf). Zwei echte Bugs beim Bau gefunden+gefixt: ein
 root-only-Orakel wäre auf den einzigen bezahlbaren Brettgrößen wirkungslos gewesen (siehe oben), und der
