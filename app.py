@@ -39,6 +39,19 @@ st.markdown(
     """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/alpha-beta-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Bei einem Spiel zu zweit wählt man den Zug, dessen schlechtester Ausgang am besten ist. Um das sicher zu wissen, prüft die volle **Minimax-Suche** jede Stellung. **Alpha-Beta-Pruning** spart einen großen Teil davon: Die Suche merkt sich, was jede Seite schon sicher hat. Findet sie eine Antwort, nach der ein Zug nicht besser sein kann als eine schon gefundene Alternative, schneidet sie den Rest dieses Zuges ab.
+
+Das Ergebnis bleibt dasselbe, nur die Zahl der angesehenen Stellungen sinkt. Wie stark, hängt von der **Reihenfolge** ab, in der die Spalten geprüft werden. Die Demo zählt die Stellungen für vier Reihenfolgen und zeigt, dass eine plausibel klingende Faustregel auch mehr Arbeit machen kann als die naive Reihenfolge.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/alpha-beta-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 st.caption("🎯 Schnellstart")
 preset_cols = st.columns(len(PRESETS))
 for col, name in zip(preset_cols, PRESETS):
@@ -221,6 +234,23 @@ st.markdown(
 )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/alpha-beta-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Stellung $s$ in einem Spiel zu zweit, in dem Rot und Gelb abwechselnd ziehen, und ein Suchfenster $[\alpha, \beta]$. Gesucht ist der Spielwert der Stellung, ermittelt mit möglichst wenigen besuchten Stellungen (Knoten).
+
+| Symbol | Bedeutung |
+|---|---|
+| $s$ | Stellung auf dem Brett |
+| $\alpha$ | Wert, den Rot (maximierend) auf dem bisherigen Pfad schon sicher hat |
+| $\beta$ | Wert, den Gelb (minimierend) Rot höchstens lässt |
+| $v$ | Rückgabewert der Suche für $s$ |
+| $\alpha \geq \beta$ | Abbruchbedingung: kein weiterer Zug dieses Knotens kann das Ergebnis noch verbessern |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/alpha-beta-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
         Wie Minimax, zusätzlich mit einem Fenster $[\alpha, \beta]$, das während der Suche enger wird:
