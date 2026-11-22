@@ -33,9 +33,9 @@ st.markdown(
     **Alpha-Beta-Pruning** liefert für jede Stellung exakt denselben Spielwert wie die
     volle Minimax-Suche aus dem Elternstück – bewiesen, kein Kompromiss. Der Unterschied
     ist die **Zahl der besuchten Suchknoten**: sobald ein Ast beweisbar nicht mehr besser
-    werden kann als eine bereits gefundene Alternative, wird er abgeschnitten, statt ihn
-    zu Ende durchzusuchen. Wie stark das hilft, hängt stark von der **Zugreihenfolge** ab
-    – das ist der Kern dieser Demo. Am Ende der Seite: die 📐 Mathematische Formulierung.
+    werden kann als eine bereits gefundene Alternative, wird er abgeschnitten (Cutoff), statt ihn
+    zu Ende durchzusuchen. Wie stark das hilft, hängt stark von der **Zugreihenfolge**
+    (Move Ordering) ab – das ist der Kern dieser Demo. Am Ende der Seite: die 📐 Mathematische Formulierung.
     """
 )
 

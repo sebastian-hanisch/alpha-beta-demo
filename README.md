@@ -10,8 +10,8 @@ wortgleiche Kopie von `mm_game.py`).
 
 Alpha-Beta-Pruning liefert für jede Stellung exakt denselben Spielwert wie volle Minimax-Suche – bewiesen,
 kein Kompromiss. Der Unterschied ist die Zahl der besuchten Suchknoten: sobald ein Ast beweisbar nicht mehr
-besser werden kann als eine bereits gefundene Alternative, wird er abgeschnitten. Wie stark das hilft, hängt
-stark von der **Zugreihenfolge** ab – das ist der Kern dieser Demo.
+besser werden kann als eine bereits gefundene Alternative, wird er abgeschnitten (Cutoff). Wie stark das hilft, hängt
+stark von der **Zugreihenfolge** (Move Ordering) ab – das ist der Kern dieser Demo.
 
 ## Modell
 
