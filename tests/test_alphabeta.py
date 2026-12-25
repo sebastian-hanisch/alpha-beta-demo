@@ -30,8 +30,9 @@ def test_one_move_from_a_forced_win_is_detected():
     [(3, 3, 0), (4, 3, 0), (3, 4, 0), (4, 4, 0)],
 )
 def test_value_matches_minimax_demo(rows, cols, expected_value):
-    # Kreuzprobe: dieselben Spielwerte wie in minimax-demo (dort per voller,
-    # ungeprunter Suche gemessen) - Alpha-Beta darf den Wert NIE verändern.
+    # Kreuzprobe mit der vollen, ungeprunten Suche aus minimax-demo - Alpha-Beta darf den Wert NIE verändern.
+    # 3x3, 4x3 und 3x4: dort in den Tests nachgerechnet. 4x4: in keinem Test (die Suche dauert Minuten); am
+    # 2026-12-25 einmal mit mm_minimax.solve_position nachgerechnet: Wert 0, 83.078.201 Knoten, 701 s.
     board = empty_board(rows, cols)
     result = solve_position(board, PLAYER_ONE, order=ORDER_NAIVE)
     assert result.value == expected_value
